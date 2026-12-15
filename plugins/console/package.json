@@ -1,0 +1,43 @@
+{
+	"name": "@chr33s/bun-plugin-console",
+	"version": "0.1.0",
+	"description": "Bun bundler plugin that forwards browser console logs to the dev server console",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": "./dist/index.js",
+			"types": "./dist/index.d.ts"
+		},
+		"./server": {
+			"import": "./dist/server.js",
+			"types": "./dist/server. d.ts"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "bun build ./src/index.ts ./src/server.ts --outdir=dist --target=node && tsc --emitDeclarationOnly",
+		"check": "tsc --noEmit",
+		"prepublishOnly": "bun run build"
+	},
+	"keywords": [
+		"bun",
+		"bun-plugin",
+		"console",
+		"logging",
+		"dev-tools"
+	],
+	"author": "chr33s",
+	"license": "MIT",
+	"peerDependencies": {
+		"bun": ">=1.0.0"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.1.0",
+		"typescript": "^5.0.0"
+	}
+}
